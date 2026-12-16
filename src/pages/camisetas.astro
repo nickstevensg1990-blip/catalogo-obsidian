@@ -784,7 +784,7 @@
                 <button class="tarjeta-calidad" id="btn-elegir-65">
                     <span class="badge-calidad">MÁS VARIEDAD</span>
                     <div class="titulo-calidad">65% ALGODÓN</div>
-                    <div class="precio-calidad">$17.00</div>
+                    <div class="precio-calidad">$18.50</div>
                     <div class="preview-dots">
                         <span class="preview-dot" style="background: #1a1a1a;"></span>
                         <span class="preview-dot" style="background: #eebbce;"></span>
@@ -810,6 +810,13 @@
             </div>
 
             <div class="swiper-wrapper">
+                <!-- NEW PURPLE ASH -->
+                <div class="swiper-slide" data-nombre="NEW PURPLE ASH"
+                     data-precio="$26.00" data-desc="" data-mockup=""
+                     data-tipo="purpleash" data-btn-text="VER MÁS">
+                    <img src="/purpleash.png" alt="New Purple Ash">
+                </div>
+
                 <!-- OUTFIT 1 (HOODIES) -->
                 <div class="swiper-slide" 
                      data-nombre="HOODIE MURCIÉLAGO" 
@@ -824,7 +831,7 @@
                 <!-- OUTFIT 2 (ZIP HOODIES) -->
                 <div class="swiper-slide" 
                      data-nombre="ZIP HOODIE MURCIÉLAGO" 
-                     data-precio="$17.00" 
+                     data-precio="$18.50" 
                      data-desc="Zip hoodie corte murciélago boxy fit gris."
                      data-mockup="/zip-gris.png"
                      data-tipo="zip"
@@ -864,6 +871,7 @@
                      data-btn-text="VER MÁS COLORES DE LONG SLEEVE">
                     <img src="/outfit5.png" alt="Outfit 5">
                 </div>
+
             </div>
         </div>
 
@@ -906,6 +914,16 @@
                 <button id="btn-abrir-colores" class="btn-secundario" style="display: none;">VER MÁS COLORES</button>
             </div>
 
+            <!-- NEW PURPLE ASH: MENÚ DE COMPRA -->
+            <div class="vista-colores" id="vista-purpleash">
+                <div class="panel-encabezado">
+                    <div class="nombre-outfit">BAGGY PURPLE ASH</div>
+                    <div class="precio-outfit">$26.00</div>
+                </div>
+                <button id="btn-comprar-purpleash" class="btn-comprar">COMPRAR BAGGY</button>
+                <button class="btn-secundario btn-volver-carrusel">VOLVER AL CARRUSEL</button>
+            </div>
+
             <!-- OUTFIT 1: HOODIES -->
             <div class="vista-colores" id="vista-hoodie-colores">
                 <div class="panel-encabezado">
@@ -940,7 +958,7 @@
                 <div class="panel-encabezado">
                     <span class="etiqueta-in-look">Personalizar Prenda:</span>
                     <div class="nombre-outfit">ESCOGER COLOR</div>
-                    <div class="precio-outfit">$17.00</div>
+                    <div class="precio-outfit">$18.50</div>
                 </div>
                 
                 <div class="contenedor-mockup">
@@ -1116,6 +1134,7 @@
             grabCursor: true,      
             centeredSlides: true,  
             slidesPerView: "auto", 
+            initialSlide: 0,
             loop: false,             
             spaceBetween: 10,        
             speed: 600,              
@@ -1162,7 +1181,16 @@
                 mockupContainer.style.display = 'none'; 
             }
 
-            if (tipoActivo === 'directo') {
+            const esPurple = tipoActivo === 'purpleash';
+            btnComprarPrincipal.style.display = esPurple ? 'none' : '';
+            document.querySelector('#vista-principal .etiqueta-in-look').style.display = esPurple ? 'none' : '';
+            document.getElementById('panel-precio').style.display = esPurple ? 'none' : '';
+            document.getElementById('panel-desc').style.display = esPurple ? 'none' : '';
+            if (esPurple) {
+                bloqueTallasPrincipal.style.display = 'none';
+                btnAbrirColores.innerText = 'VER MÁS';
+                btnAbrirColores.style.display = 'block';
+            } else if (tipoActivo === 'directo') {
                 bloqueTallasPrincipal.style.display = 'flex';
                 btnAbrirColores.style.display = 'none';
                 btnComprarPrincipal.innerText = 'COMPRAR BEISBOLERA';
@@ -1237,6 +1265,7 @@
         }
 
         function ocultarTodasLasSubvistas() {
+            document.getElementById('vista-purpleash').style.display = 'none';
             document.getElementById('vista-hoodie-colores').style.display = 'none';
             document.getElementById('vista-zip').style.display = 'none';
             document.getElementById('vista-camisetas').style.display = 'none';
@@ -1255,7 +1284,18 @@
         document.getElementById('btn-abrir-colores').addEventListener('click', (e) => {
             e.preventDefault();
 
-            if (tipoActivo === 'hoodie') {
+            if (tipoActivo === 'purpleash') {
+                document.body.classList.remove('modo-hoodie-centrado');
+                document.body.classList.add('modo-colores');
+                swiper.allowTouchMove = false;
+                ocultarTodasLasSubvistas();
+                document.getElementById('vista-purpleash').style.display = 'flex';
+                cargarGaleriaVertical('/alex1.jpeg', '/alex2.jpeg');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                if (window.location.hash !== '#purpleash') {
+                    history.pushState({ vista: 'purpleash' }, '', '#purpleash');
+                }
+            } else if (tipoActivo === 'hoodie') {
                 document.getElementById('modal-algodon').style.display = 'flex';
                 swiper.allowTouchMove = false;
                 if (window.location.hash !== '#calidad') {
@@ -1397,7 +1437,7 @@
         });
 
         document.getElementById('btn-elegir-65').addEventListener('click', () => {
-            abrirColoresHoodie("65% Algodón", "$17.00", COLORES_HOODIE_65);
+            abrirColoresHoodie("65% Algodón", "$18.50", COLORES_HOODIE_65);
         });
 
         document.getElementById('btn-cambiar-calidad').addEventListener('click', () => {
@@ -1494,7 +1534,7 @@
 
         document.getElementById('btn-comprar-whatsapp').addEventListener('click', (e) => {
             e.preventDefault();
-            const mensaje = `Hola! Deseo la Zip Hoodie Murciélago color ${colorZipSeleccionado} en talla ${tallaZipSeleccionada} ($17.00).`;
+            const mensaje = `Hola! Deseo la Zip Hoodie Murciélago color ${colorZipSeleccionado} en talla ${tallaZipSeleccionada} ($18.50).`;
             const url = `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
             window.open(url, '_blank');
         });
@@ -1585,6 +1625,10 @@
             const mensaje = `Hola! Deseo la Long Sleeve Boxy Fit color ${colorLongSeleccionado} en talla ${tallaLongSeleccionada} ($20.00).`;
             const url = `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
             window.open(url, '_blank');
+        });
+        document.getElementById('btn-comprar-purpleash').addEventListener('click', () => {
+            const mensaje = '¡Hola! Deseo comprar el Baggy Purple Ash de OBSIDIAN ($26.00).';
+            window.open(`https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`, '_blank');
         });
     </script>
 </body>
